@@ -58,6 +58,7 @@ if one combines Zhang and Cui, Titov, the inequality and the symmetry between `K
 - `lean/`: a standalone Lean 4 project. The statements are in `YangRDM/Defs.lean` (definitions, Mathlib only),
   `YangRDM/Main.lean`, `YangRDM/Legs.lean` and `YangRDM/Audit.lean` (explicit values and axioms).
 - `checks/`: exact algebra checks and a numerical search that does not use the proof.
+- `trace/`: redacted log of the AI session in which the results were found, with the original times.
 
 ## Lean
 
