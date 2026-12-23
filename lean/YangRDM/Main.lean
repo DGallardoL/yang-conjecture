@@ -9,6 +9,7 @@ import YangRDM.TwoAll
   density matrix can have, for `K = 3` and `K = 4` (`yang_two` is the classical case `K = 2`).
 * `two_all` (in `TwoAll.lean`): the greatest eigenvalue for `K = 2` and all `N`, `M`, even or odd.
 * `yang_attained`: for every `K ≤ N`, Yang's value is an eigenvalue of `γ^(K)` for some state.
+* `eigs_step`: an upper bound in degree `K` gives one in degree `K + 1`, for all `K`, `N`, `M` of any parity.
 * `yang_even_of_odd`: for every `k`, the conjecture for `K = 2 k + 1` implies the conjecture for
   `K = 2 k + 2`, with the same `n` and `m`.
 * `yang_swap`: the conjecture for `K` implies the conjecture for `N - K`, with the same `N` and `M`.
@@ -156,6 +157,21 @@ theorem yang_even_of_odd {k n m : ℕ} (hcard : Fintype.card ι = 2 * m) (hk : 2
     (hkn.trans hnm) (by push_cast at h1; exact h1)
   rw [show yang (2 * k + 2) n m = yangE (k + 1) n m from yang_even (k + 1) n m]
   exact eig_le (yangE_nonneg _ _ _) (by push_cast; exact h2) hl
+
+/-- **Consecutive degrees, for all `K`, `N`, `M` of any parity**: if every eigenvalue of every `K`-particle
+matrix is at most `C`, then every eigenvalue of every `(K+1)`-particle matrix is at most
+`C * N (M - N + K + 1) / ((K + 1) M)`. -/
+theorem eigs_step {K N : ℕ} {C : ℝ} (hC : 0 ≤ C) (hM : 0 < Fintype.card ι) (hN : N ≤ Fintype.card ι)
+    (h : ∀ l ∈ eigs ι K N, l ≤ C) : ∀ l ∈ eigs ι (K + 1) N,
+      l ≤ C * (N * ((Fintype.card ι : ℝ) - N + (K + 1)) / ((K + 1) * Fintype.card ι)) := by
+  intro l hl
+  have hN' : (N : ℝ) ≤ Fintype.card ι := by exact_mod_cast hN
+  have hK : (0 : ℝ) ≤ K := K.cast_nonneg
+  have h1 := lift_gen (a := (ann : ι → (Fk ι →ₗ[ℂ] Fk ι))) car_ann hC (bdN_of_eigs hC h) N.cast_nonneg hM
+    (by linarith)
+  refine eig_le ?_ h1 hl
+  have h2 : (0 : ℝ) ≤ (Fintype.card ι : ℝ) - N + (K + 1) := by linarith
+  positivity
 
 /-! ### symmetric families -/
 

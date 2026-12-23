@@ -65,16 +65,17 @@ def search(K, L, J, seconds, rng):
     return best, starts, hits, target
 
 
-proved = [(2, 2, 2), (2, 1, 3), (2, 3, 3), (2, 4, 3), (2, 5, 3), (3, 3, 2), (3, 3, 4), (3, 5, 2), (3, 5, 4),
-          (4, 4, 2), (4, 4, 4)]
-open_cases = [(5, 5, 4)]
+# legs (K, L, J), search time in seconds; the first list is covered by the theorems of the article
+proved = [((2, 2, 2), 2), ((2, 1, 3), 2), ((2, 3, 3), 2), ((2, 4, 3), 2), ((2, 5, 3), 3), ((3, 3, 2), 2),
+          ((3, 3, 4), 3), ((3, 5, 2), 3), ((3, 5, 4), 3), ((3, 4, 3), 3), ((3, 4, 4), 3), ((4, 4, 2), 2), ((4, 4, 4), 3)]
+open_cases = [((3, 3, 3), 3), ((3, 3, 5), 4), ((5, 5, 4), 12)]
 rng = np.random.default_rng(20261222)
 bad = 0
 print(" K  N  M    value found    Phi          starts  reached")
-for legs in proved + open_cases:
+for legs, seconds in proved + open_cases:
     K, L, J = legs
-    best, starts, hits, target = search(K, L, J, 12.0 if legs in open_cases else 3.0, rng)
-    note = "" if legs in proved else "   (first open case, no theorem)"
+    best, starts, hits, target = search(K, L, J, seconds, rng)
+    note = "   (no theorem)" if (legs, seconds) in open_cases else ""
     print(f"{K:2d} {K+L:2d} {K+L+J:2d}   {best:.9f}   {target:.9f}   {starts:5d}   {hits:5d}{note}")
     sys.stdout.flush()
     bad += best > target + 1e-7

@@ -17,12 +17,19 @@ matrix, normalised by `Tr γ^(K) = C(N,K)`. Yang conjectured the largest eigenva
 |---|---|---|
 | `K = 3`: the maximum is `(n-1)(m-n+1)/(m-1)` | all `2 ≤ n ≤ m` | article, Lean |
 | `K = 4`: the maximum is `n(n-1)(m-n+1)(m-n+2)/(2m(m-1))` | all `2 ≤ n ≤ m` | article, Lean |
-| The case `K = 2k+1` implies the case `K = 2k+2` | all `k`, same `n` and `m` | article, Lean |
-| Even `K`: conjecture true if one of `K`, `N-K`, `M-N` is at most 4 | | article, Lean |
-| Odd `K`: conjecture true if `K ≤ 3`, `N-K ≤ 3` or `M-N ≤ 2` | includes every `K` for `M = N+2` | article, Lean |
-| `K = 2`: the maximum is `⌊N/2⌋(⌊(M-N)/2⌋+1)/(⌊N/2⌋+⌊(M-N)/2⌋)` | all `2 ≤ N ≤ M`, even or odd | article, Lean |
-| Yang's value is attained by Yang's state | all `K ≤ N`, with `N`, `M` even | article, Lean |
+| `Λ_K(N,M) ≤ N(M-N+K)/(KM) · Λ_{K-1}(N,M)`, where `Λ_K(N,M)` is the maximum. So the case `K = 2k+1` of the conjecture implies the case `K = 2k+2` | all `2 ≤ K ≤ N ≤ M`, even or odd | article, Lean |
+| The maximum is `Φ(⌊K/2⌋, ⌊L/2⌋, ⌊J/2⌋)`, see below | cases (a), (b), (c) below, even or odd | article, Lean |
+| This value is attained | all `K ≤ N ≤ M`, even or odd | article, Lean |
 | For `K = 3, 4` only Yang's states attain the maximum | `2 < n < m` | article only, **not formalised** |
+
+Here `L = N-K`, `J = M-N` and `Φ(a,b,c) = (a+b)!(a+c)!(b+c)! / (a! b! c! (a+b+c)!)`. For even `N` and `M` this is Yang's
+value. The cases are:
+
+- (a) one of `K`, `L`, `J` is at most 2;
+- (b) one of them is 3 and the other two are not both odd;
+- (c) one of them is 4 and the other two are even.
+
+They include `K = 2` for all `N` and `M`, `K = 3` unless `N` is even and `M` is odd, and every `K` when `M = N+2`.
 
 For `K ≥ 5` the general conjecture stays open. The first open cases are `K = 5, N = 10, M = 14` and
 `K = 6, N = 12, M = 18`.
@@ -31,7 +38,7 @@ For `K ≥ 5` the general conjecture stays open. The first open cases are `K = 5
 
 - `paper/`: the article (`yang.pdf`, `yang.tex`).
 - `lean/`: a standalone Lean 4 project. The statements are in `YangRDM/Defs.lean` (definitions, Mathlib only),
-  `YangRDM/Main.lean` and `YangRDM/Audit.lean` (explicit values and axioms).
+  `YangRDM/Main.lean`, `YangRDM/Legs.lean` and `YangRDM/Audit.lean` (explicit values and axioms).
 - `checks/`: exact algebra checks and a numerical search that does not use the proof.
 
 ## Lean
@@ -56,8 +63,8 @@ theorem three_explicit {n m : ℕ} (hn : 2 ≤ n) (hnm : n ≤ m) :
       (((n : ℝ) - 1) * ((m : ℝ) - n + 1) / ((m : ℝ) - 1))
 ```
 
-Other names: `four_explicit`, `two_explicit`, `yang_even_of_odd`, `yang_even_cases`, `yang_odd_cases`,
-`yang_two_holes`, `yang_attained`. Section 10 of the article maps every statement to its Lean theorem.
+Other names: `four_explicit`, `two_explicit`, `three_all_explicit`, `legs_explicit`, `eigs_step`, `yang_even_of_odd`,
+`attained_all`. Section 10 of the article lists the Lean names of the main statements and of the main steps.
 
 ## Checks
 

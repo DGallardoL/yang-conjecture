@@ -46,8 +46,9 @@ For $K\ge3$ the conjecture was known to leading order in $N$ and in special case
 We prove it, with the exact constants and for all $n\le m$, for $K=3$ and $K=4$. The case $K=4$ follows from
 $K=3$ through an inequality between consecutive degrees that holds for all $K,N,M$, and that
 reduces every even case of the conjecture to the preceding odd one. We also determine the
-maximum for $K=2$ when $N$ or $M$ is odd. By symmetry this proves the conjecture for every $K$
-when $M=N+2$. All these statements, including the matching lower bounds, are
+maximum when $N$ or $M$ is odd: for $K=2$ in all cases, and for $K=3$ unless $N$ is even and $M$ is odd.
+By symmetry the result for $K=2$ proves the conjecture for every $K$ when $M=N+2$.
+All these statements, including the matching lower bounds, are
 verified in Lean~4. Finally, we show that for $K=3,4$ and $2<n<m$ only Yang's states attain the
 maximum. That last part is not formalised.
 \end{abstract}
@@ -115,13 +116,23 @@ For all $2\le N\le M$, of any parity,
 \]
 \end{theorem}
 
-\begin{corollary}\label{cor:families}
-Let $N$ and $M$ be even. Conjecture~\ref{conj} holds
+\begin{corollary}[All parities]\label{cor:families}
+Let $K,L,J\ge0$ be integers, $N=K+L$ and $M=N+J$. Then
+\[
+ \Lambda_K(N,M)=\Phi\big(\fl{K/2},\fl{L/2},\fl{J/2}\big)
+\]
+in each of the following cases:
 \begin{enumerate}[label=(\alph*)]
-\item for even $K$, whenever at least one of $K$, $N-K$, $M-N$ is at most $4$;
-\item for odd $K$, whenever $K\le3$, or $N-K\le3$, or $M-N\le2$.
+\item one of $K,L,J$ is at most $2$;
+\item one of $K,L,J$ is $3$ and the other two are not both odd;
+\item one of $K,L,J$ is $4$ and the other two are even.
 \end{enumerate}
-In particular, for every $K$ it holds for all even $N\ge K$ with $M\in\{N,N+2\}$.
+In particular, for $3\le N\le M$ with $N$ odd or $M$ even,
+\begin{equation}\label{eq:threeall}
+ \Lambda_3(N,M)=\frac{\fl{\frac{N-1}2}\big(\fl{\frac{M-N}2}+1\big)}{\fl{\frac{N-1}2}+\fl{\frac{M-N}2}} .
+\end{equation}
+If $N$ and $M$ are even, Conjecture~\ref{conj} holds for even $K$ whenever one of $K$, $N-K$, $M-N$ is at most $4$, and for
+odd $K$ whenever $K\le3$, $N-K\le3$ or $M-N\le2$. So it holds for every $K$ if $M=N+2$.
 \end{corollary}
 
 \begin{theorem}[Maximisers]\label{thm:equality}
@@ -145,7 +156,8 @@ proof~\cite{Coleman63}. The conjecture with exact values goes back to \cite{Yang
 Carlen, Lieb and Reuvers~\cite{CLR16} related the problem to the norm of the exterior product, proved
 the symmetry $K\leftrightarrow N-K$, and listed the values of Yang's states for all parities of $K,N,M$
 as lower bounds. For $K=2$, when $N$ or $M$ is odd, their upper bound is the limiting value for
-$M\to\infty$. Theorem~\ref{thm:two} shows that their lower bounds for $K=2$ are optimal. Luo~\cite{Luo14} obtained the
+$M\to\infty$. Theorem~\ref{thm:two} and \eqref{eq:threeall} show that their lower bounds are optimal for $K=2$, and for $K=3$
+unless $N$ is even and $M$ is odd. Luo~\cite{Luo14} obtained the
 bound for even degrees and real coefficients when one factor is a combination of products of fixed pairs and the
 dimension is large enough. Reuvers~\cite{Reuvers26} proved the conjecture to leading order in $N$ for every $K$ when $N/M$ stays
 away from $1$, states that the exact conjecture remains open for $K\ge3$, and reports an unpublished
@@ -161,7 +173,7 @@ vectors with $N-2$ particles, one for each orbital, for the \emph{same} three-fo
 bound for $N-2$ to all of them, with a free parameter for each orbital, leaves an inequality
 between numbers. The induction starts at $N=6$, where a rotation of the pair $(\varphi,\chi)$ in
 three ways gives the exact bound, and the case $M=N+2$ comes from Theorem~\ref{thm:two}. For $K=4$ and the other even
-degrees we use an orthonormal basis in which all orbitals are equally occupied.
+degrees we use an orthonormal basis in which all orbitals are equally occupied in the second factor $\chi$.
 
 \section{Preliminaries}
 
@@ -178,7 +190,7 @@ Taking adjoints gives $a(\varphi)a_i^*=a(a_i\varphi)+(-1)^pa_i^*a(\varphi)$.
 For $v\in\ex q\HH$ let $\gamma_v$ be the operator on $\HH$ with $\ip w{\gamma_vw}=\nn{a(w)v}^2$. Its entries
 are $(\gamma_v)_{ij}=\ip{a_jv}{a_iv}$, its trace is $q\nn v^2$, and $0\le\gamma_v\le\nn v^2$. For a matrix $X$ put
 $\dG(X)=\sum_{ij}X_{ij}a_i^*a_j$, so that $\ip v{\dG(X)v}=\tr(X\gamma_v)$. The operator
-$P_i=a_i^*a_i$ is the projection onto the determinants that contain $e_i$, and $\sum_iP_i=q$ on $\ex q\HH$.
+$P_i=a_i^*a_i$ is the projection onto the span of the determinants that contain $e_i$, and $\sum_iP_i=q$ on $\ex q\HH$.
 
 \subsection{Three equivalent forms and their symmetry}
 
@@ -188,7 +200,7 @@ Let $\vol$ be the coefficient of $e_1\wedge\dots\wedge e_M$, and let $L=N-K$, $J
  \Lambda_K(N,M)=\max\nn{\varphi\wedge\chi}^2=\max\abs{\vol(\varphi\wedge\chi\wedge\psi)}^2 ,
 \end{equation}
 over unit vectors $\varphi\in\ex K\HH$, $\chi\in\ex L\HH$, $\psi\in\ex J\HH$. Hence $\Lambda_K(N,M)$ is a
-symmetric function $\Lambda[K,L,J]$ of the three \emph{legs} $K,L,J$. It equals $1$ if one of
+symmetric function $\Lambda[K,L,J]$ of the three \emph{legs} $K,L,J$. It is nondecreasing in each leg, and it equals $1$ if one of
 the legs is $0$ or $1$.
 \end{lemma}
 \begin{proof}
@@ -197,7 +209,9 @@ pure state $\Psi$. By \eqref{eq:rdm} it is the maximum of $\nn{a(\varphi)\Psi}^2
 $\varphi$ is the squared norm of $a(\varphi)=L_\varphi^*$ on $\ex N\HH$. This proves the first equality.
 The second holds because $\psi\mapsto\vol(\,\cdot\wedge\psi)$ is an isometry of $\ex J\HH$ onto the dual of
 $\ex N\HH$. A permutation of the factors changes $\vol(\varphi\wedge\chi\wedge\psi)$ by a sign at most.
-Finally, $\nn{w\wedge\chi}\le\nn w\nn\chi$ for $w\in\HH$, with equality for suitable determinants.
+If $e$ is a unit vector orthogonal to $\HH$, then $\chi\wedge e$ is a unit vector in $\ex{L+1}(\HH\oplus\C e)$ and
+$\nn{\varphi\wedge\chi\wedge e}=\nn{\varphi\wedge\chi}$. So $\Lambda[K,L,J]\le\Lambda[K,L+1,J]$, and by symmetry the same holds for the
+other legs. Finally, $\nn{w\wedge\chi}\le\nn w\nn\chi$ for $w\in\HH$, with equality for suitable determinants.
 \end{proof}
 
 In terms of legs, Conjecture~\ref{conj} says that $\Lambda[K,L,J]=\Phi(\fl{K/2},\fl{L/2},\fl{J/2})$ when
@@ -238,17 +252,22 @@ For all $K,L,J\ge0$, $\Lambda[K,L,J]\ge\Phi(\fl{K/2},\fl{L/2},\fl{J/2})$. If $N$
 the eigenvalues in Conjecture~\ref{conj}.
 \end{proposition}
 \begin{proof}
-Let $a,b,c$ be the three integer parts and $d=a+b+c$. Split an orthonormal basis of $\C^{K+L+J}$ into $d$ pairs and one
+Let $a,b,c$ be the three integer parts and $d=a+b+c$. Split an orthonormal basis of $\C^{K+L+J}$ into $d$ pairs, with span $E$, and one
 extra orbital for each odd leg, called $x$ for $K$ and $y$ for $L$. Take $\varphi=G_a$ or
 $\varphi=x\wedge G_a$, and $\chi=G_b$ or $\chi=y\wedge G_b$, according to parity. By Lemma~\ref{lem:pairs},
-$\nn{\varphi\wedge\chi}^2=\Phi(a,b,c)$. If $N$ and $M$ are even, then $\varphi\wedge\chi$ is proportional to
-$g^{\wedge n}$ on $m$ pairs or to $x\wedge y\wedge g^{\wedge(n-1)}$ on $m-1$ pairs. Let $\Psi$ be the
-normalised state. As $\varphi$ and $\chi$ attain the norms in Lemma~\ref{lem:pairs}, $a(\varphi)\Psi=\pm\Phi(a,b,c)^{1/2}\chi$ and
-$a(\chi)\Psi=\pm\Phi(a,b,c)^{1/2}\varphi$. So for every $\varphi'\in\ex K\HH$
-\[
- \ip{\varphi'}{\gamma^{(K)}_\Psi\varphi}=\ip{a(\varphi)\Psi}{a(\varphi')\Psi}=\pm\Phi(a,b,c)^{1/2}\ip{\varphi'\wedge\chi}{\Psi}
- =\Phi(a,b,c)\ip{\varphi'}{\varphi},
-\]
+$\nn{\varphi\wedge\chi}^2=\Phi(a,b,c)$, which proves the first claim. Let $\Psi$ be the normalised vector $\varphi\wedge\chi$. If $N$ and $M$ are even, it is
+Yang's state, because it is proportional to
+$g^{\wedge n}$ on $m$ pairs or to $x\wedge y\wedge g^{\wedge(n-1)}$ on $m-1$ pairs.
+
+By Lemma~\ref{lem:pairs}, $G_b$ is a top eigenvector of $a(G_a)L_{G_a}$ on $\ex{2b}E$, with eigenvalue $\Phi(a,b,c)$. This operator
+commutes with multiplication by $y$, and it agrees with $a(x\wedge G_a)L_{x\wedge G_a}$ on vectors that do not contain $x$. Hence
+$a(\varphi)(\varphi\wedge\chi)=\Phi(a,b,c)\,\chi$ for all parities, and in the same way $a(\chi)(\chi\wedge\varphi)=\Phi(a,b,c)\,\varphi$. So for every
+$\varphi'\in\ex K\HH$
+\begin{align*}
+ \ip{\varphi'}{\gamma^{(K)}_\Psi\varphi}&=\ip{a(\varphi)\Psi}{a(\varphi')\Psi}=\ip\chi{a(\varphi')(\varphi\wedge\chi)}
+ =\ip{\varphi'\wedge\chi}{\varphi\wedge\chi}\\
+ &=\ip{\chi\wedge\varphi'}{\chi\wedge\varphi}=\ip{\varphi'}{a(\chi)(\chi\wedge\varphi)}=\Phi(a,b,c)\ip{\varphi'}{\varphi},
+\end{align*}
 and $\varphi$ is an eigenvector of $\gamma^{(K)}_\Psi$ with eigenvalue $\Phi(a,b,c)$.
 \end{proof}
 
@@ -352,16 +371,21 @@ $r\le b$ and $D-r-1\le c$, and $\Phi(1,r,D-r-1)\le\Phi(1,b,c)$ by monotonicity.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:families}]
-We assume Theorem~\ref{thm:three}, which is proved below. By Lemma~\ref{lem:sym} we may permute the legs $K$, $L=N-K$, $J=M-N$, and
-$\Phi$ is symmetric as well. If $K$ is even, all legs are even. When one of them is $0$, $2$ or $4$, the claim is
-Lemma~\ref{lem:sym}, Theorem~\ref{thm:two} or Theorem~\ref{thm:four}. If $K$ is odd, then $K$ and $L$ are odd and $J$ is even. When
-$K$ or $L$ is $1$ or $3$, the claim is Lemma~\ref{lem:sym} or Theorem~\ref{thm:three}, and when $J$ is $0$ or $2$ it is Lemma~\ref{lem:sym} or
-Theorem~\ref{thm:two}.
+We assume Theorem~\ref{thm:three}, which is proved below. By Lemma~\ref{lem:sym} we may permute the legs, and
+$\Phi$ is symmetric as well. Case (a) is Lemma~\ref{lem:sym} and Theorem~\ref{thm:two}. In case (c) let $K=4$. Then $N$ and $M$ are even, and the claim
+is Theorem~\ref{thm:four}. In case (b) let $K=3$ and, after an exchange of $L$ and $J$ if necessary, let $J$ be even. If $L$ is odd, then $N$ and $M$ are even
+and the claim is Theorem~\ref{thm:three}. If $L$ is even, the case just treated and Lemma~\ref{lem:sym} give
+\[
+ \Lambda[3,L,J]\le\Lambda[3,L+1,J]=\Phi(1,L/2,J/2),
+\]
+and Proposition~\ref{prop:lower} gives the reverse inequality. For $K=3$ the value is $\Phi(1,b,c)=(b+1)(c+1)/(b+c+1)$ with
+$b+1=\fl{(N-1)/2}$ and $c=\fl{(M-N)/2}$, and the condition in (b) says that $N$ is odd or $M$ is even. This is \eqref{eq:threeall}. Now let $N$ and $M$ be even. If $K$ is even, all legs are
+even. If $K$ is odd, then $K$ and $N-K$ are odd and $M-N$ is even. The last claims follow.
 \end{proof}
 
 \section{Three particles: a pair that attains the maximum}\label{sec:crit}
 
-Sections~\ref{sec:crit}--\ref{sec:scalar} prove the upper bound in Theorem~\ref{thm:three}. Let $M=2m$, $N=2n$ and
+Sections~\ref{sec:crit}--\ref{sec:scalar} prove the upper bound in Theorem~\ref{thm:three}. Let $M=2m$ and $N=2n$ with $3\le n\le m$, and let
 $\lambda=\Lambda_3(N,M)$. Choose unit vectors $\varphi\in\ex3\HH$ and $\chi\in\ex{N-3}\HH$ with
 $\nn{\varphi\wedge\chi}^2=\lambda$, and put $\Psi=\varphi\wedge\chi/\sqrt\lambda$. We use $T=a(\varphi)$ and $A_i=a(a_i\varphi)$ as
 in \eqref{eq:H1}--\eqref{eq:H3}.
@@ -394,15 +418,15 @@ This gives
 \subsection{Trial vectors}
 For real $k$ and each $i$ define a vector with $N-2$ particles by
 \[
- v_i(k)=A_i\Psi-k\sqrt\lambda\,a_i^*\chi .
+ \eta_i(k)=A_i\Psi-k\sqrt\lambda\,a_i^*\chi .
 \]
 By \eqref{eq:H3}, $TA_i\Psi=A_iT\Psi=\sqrt\lambda A_i\chi$ and $Ta_i^*\chi=A_i\chi-a_i^*T\chi=A_i\chi$. So
-$Tv_i(k)=\sqrt\lambda(1-k)A_i\chi$. By \eqref{eq:stat},
+$T\eta_i(k)=\sqrt\lambda(1-k)A_i\chi$. By \eqref{eq:stat},
 $\ip{a_i^*\chi}{A_i\Psi}=\ip{e_i\wedge a_i\varphi\wedge\chi}{\Psi}=\sqrt\lambda\,\ell_i$, and $\nn{a_i^*\chi}^2=1-t_i=\ell_i+h_i$. Hence
 \[
- \nn{v_i(k)}^2=\nn{A_i\Psi}^2-\lambda\ell_i+\lambda(1-k)^2\ell_i+\lambda k^2h_i .
+ \nn{\eta_i(k)}^2=\nn{A_i\Psi}^2-\lambda\ell_i+\lambda(1-k)^2\ell_i+\lambda k^2h_i .
 \]
-If $\Lambda^-$ is any upper bound for $\Lambda_3(N-2,M)$, then $\nn{Tv_i(k)}^2\le\Lambda^-\nn{v_i(k)}^2$, that is,
+If $\Lambda^-$ is any upper bound for $\Lambda_3(N-2,M)$, then $\nn{T\eta_i(k)}^2\le\Lambda^-\nn{\eta_i(k)}^2$, that is,
 \begin{equation}\label{eq:trial}
  (1-k)^2\nn{A_i\chi}^2\le\Lambda^-\Big[\frac{\nn{A_i\Psi}^2}\lambda-\ell_i+(1-k)^2\ell_i+k^2h_i\Big]\qquad(k\in\mathbb R).
 \end{equation}
@@ -564,8 +588,8 @@ $\sum\ell_i^2$, $z$ and $\sum\big(q_i^2u_i+(b+1-q_i)^2w_i\big)$, and their coeff
 Let
 \[
  \begin{gathered}
- E=b^2(3D-2)+(3b+2)(D-2)-\tfrac{20}9b(b+1)(D-1),\\
- \alpha=\min(b^2D,E),\qquad \theta_0=\frac\sigma\alpha,\qquad U=\frac{D+1}2 .
+ \alpha'=b^2(3D-2)+(3b+2)(D-2)-\tfrac{20}9b(b+1)(D-1),\\
+ \alpha=\min(b^2D,\alpha'),\qquad \theta_0=\frac\sigma\alpha,\qquad U=\frac{D+1}2 .
  \end{gathered}
 \]
 
@@ -603,7 +627,7 @@ $w\ge D/2$ it is
 \[
  w(D-w)\Big[b^2+\omega-\frac{\omega+\nu(q_m^2-1)}w\Big]\ge\frac{w(D-w)}D\Big[b^2D+\omega(D-2)-2\nu(q_m^2-1)\Big].
 \]
-Since $\nu(q_m^2-1)=\frac{2b(b+1)(D-1)}{1+s}-b^2(D-1)$, $s\ge\frac45$ and $\omega\ge3b+2$, the last bracket is at least $E\ge\alpha$.
+Since $\nu(q_m^2-1)=\frac{2b(b+1)(D-1)}{1+s}-b^2(D-1)$, $s\ge\frac45$ and $\omega\ge3b+2$, the last bracket is at least $\alpha'\ge\alpha$.
 
 (ii) We must show $G\ge\sigma(w-1)$ for a suitable $q$. For $w=u=0$ this is clear. Otherwise the unrestricted maximiser of $G$ over $q$ is
 $q_f=(b+1)w/(w+u)$. If $q_f\le q_m$, take $q=q_f$. With $v=u-bw$ one finds
@@ -658,7 +682,7 @@ Theorem~\ref{thm:four}. \qed
 
 We prove Theorem~\ref{thm:equality}. This section is not part of the formalisation. Let $D=m-1$ and $3\le n<m$.
 A pair of unit vectors $(\varphi,\chi)$ is called \emph{optimal} for $(K,N)$ if $\nn{\varphi\wedge\chi}^2=\Lambda_K(N,2m)$, and then $\varphi$ is called an optimal form. If $\Psi$ is
-a unit vector and $\varphi$ is a top eigenvector of $\gamma_\Psi^{(K)}$ with eigenvalue $\Lambda_K$, then $\chi=a(\varphi)\Psi/\sqrt{\Lambda_K}$ is a unit
+a unit vector and $\varphi$ is a unit top eigenvector of $\gamma_\Psi^{(K)}$ with eigenvalue $\Lambda_K$, then $\chi=a(\varphi)\Psi/\sqrt{\Lambda_K}$ is a unit
 vector, $(\varphi,\chi)$ is optimal, and $\varphi\wedge\chi=\sqrt{\Lambda_K}\,\Psi$.
 
 \subsection{Optimal three-forms}
@@ -694,18 +718,18 @@ zero. So $\dim V=1$, and $\varphi=x\wedge g$ with a unit vector $x\in\mathrm{spa
 
 \emph{The case $N=M-2$.} Let $\Psi$ be the normalised product of an optimal pair, and let $h\in\ex2\HH$ be the unit vector with $\ip\Psi v=\vol(h\wedge v)$ for $v\in\ex N\HH$. Then
 $\nn{a(\varphi)\Psi}=\nn{h\wedge\varphi}$. Take the normal form $h=\sum_{j=1}^m\mu_ju_j\wedge v_j$ with $\mu_j\ge0$ and decompose
-$\varphi\in\ex3\HH$ into sectors as in the proof of Theorem~\ref{thm:two}. A sector with three singly occupied pairs has squared norm at most $1$. A
-sector with one singly occupied pair $j$ has squared norm at most $(1-\mu_j^2)(2-2/D)$ by Lemma~\ref{lem:pair2}, applied on the $D=m-1$ other pairs. Here $Y=2-2/D>1$, as $D\ge3$. So $\varphi$ is supported in sectors with $\mu_j=0$ for
+$\varphi\in\ex3\HH$ into sectors as in the proof of Theorem~\ref{thm:two}. On a sector with three singly occupied pairs the map $\varphi\mapsto h\wedge\varphi$ has squared norm at most $1$. On a
+sector with one singly occupied pair $j$ its squared norm is at most $(1-\mu_j^2)(2-2/D)$, by Lemma~\ref{lem:pair2} applied on the $D=m-1$ other pairs. Here $Y=2-2/D>1$, as $D\ge3$. So $\varphi$ is supported in sectors with $\mu_j=0$ for
 which $h$ is uniform on the other pairs. This determines $j$. In both of its sectors, $\varphi$ is $u_j$ or $v_j$ times a multiple of $h$. Hence $\varphi=x\wedge h$ with a unit vector
 $x\in\mathrm{span}\{u_j,v_j\}$.
 
 \emph{The other cases.} Let $4\le n\le m-2$ and $\lambda=Y$. We show that $\varphi$ is also optimal for $(3,N-2)$. By descent this reduces the claim to $N=6$, with the same
-$\varphi$ and $m$. Take the $k_i$ of Proposition~\ref{prop:scalar} and $v_i=v_i(k_i)$. In
+$\varphi$ and $m$. Take the $k_i$ of Proposition~\ref{prop:scalar} and $\eta_i=\eta_i(k_i)$. In
 \[
- \frac\lambda{\tau^2}\sum_i\nn{A_i\chi}^2\le\sum_i\nn{Tv_i}^2\le\Ym\sum_i\nn{v_i}^2
+ \frac\lambda{\tau^2}\sum_i\nn{A_i\chi}^2\le\sum_i\nn{T\eta_i}^2\le\Ym\sum_i\nn{\eta_i}^2
 \]
 the last term minus the first is $-\lambda\Ym\tau^{-2}\cJ(\lambda)\le0$. So all terms are equal. They are positive, since
-$\sum\nn{A_i\chi}^2\ge\lambda-1>0$ by \eqref{eq:norms}. Hence $\nn{Tv_i}^2=\Ym\nn{v_i}^2$ for every $i$, and $v_i\ne0$ for some $i$. For this $i$ the vectors $v_i$ and $Tv_i$ show that $\varphi$ is optimal for $(3,N-2)$.
+$\sum\nn{A_i\chi}^2\ge\lambda-1>0$ by \eqref{eq:norms}. Hence $\nn{T\eta_i}^2=\Ym\nn{\eta_i}^2$ for every $i$, and $\eta_i\ne0$ for some $i$. For this $i$ the vectors $\eta_i$ and $T\eta_i$ show that $\varphi$ is optimal for $(3,N-2)$.
 \end{proof}
 
 \subsection{States for \texorpdfstring{$K=3$}{K=3}}
@@ -730,38 +754,38 @@ Let $2\le K<N<M$ and suppose that equality holds in \eqref{eq:step}. If $(\varph
 $\gamma_\chi=(N-K)/M$. For every unit vector $e$, the normalised vectors $a(e)\varphi$ and $e\wedge\chi$ form an optimal pair for $(K-1,N)$.
 \end{proposition}
 \begin{proof}
-Let $\lambda=\Lambda_K(N,M)$, $C=\Lambda_{K-1}(N,M)$, $P=K/M$, $T=(N-K)/M$ and $\Psi=\varphi\wedge\chi/\sqrt\lambda$. For a unit vector $e$ let
+Let $\lambda=\Lambda_K(N,M)$, $C=\Lambda_{K-1}(N,M)$, $\bar p=K/M$, $\bar t=(N-K)/M$ and $\Psi=\varphi\wedge\chi/\sqrt\lambda$. For a unit vector $e$ let
 $P_e=L_ea(e)$, $p=\nn{P_e\varphi}^2$ and $t=\nn{P_e\chi}^2$. As in \eqref{eq:stat} and \eqref{eq:add}, $\ip{(P_e\varphi)\wedge\chi}\Psi=\sqrt\lambda\,p$ and
 $\nn{P_e\Psi}^2=p+t$. The vector $(P_e\varphi)\wedge\chi$ is in the range of $P_e$. It is, up to a sign, the product of $a(e)\varphi$ and $e\wedge\chi$. So
 \begin{equation}\label{eq:orbital}
  \lambda p^2\le(p+t)\,\nn{(P_e\varphi)\wedge\chi}^2\le(p+t)\,C\,p(1-t),\qquad\text{hence}\qquad \lambda p\le C(p+t)(1-t).
 \end{equation}
-Put $r=\lambda/C-1$. Equality in \eqref{eq:step} means $r=T(1-P-T)/P$, which is positive. The last inequality becomes
-$p\le f(t):=t(1-t)/(r+t)$. Now $f(T)=P$, and $f''(t)=-2r(r+1)/(r+t)^3<0$. Over an orthonormal basis the averages of $p$ and $t$ are $P$ and $T$, so
+Put $r=\lambda/C-1$. Equality in \eqref{eq:step} means $r=\bar t(1-\bar p-\bar t)/\bar p$, which is positive. The last inequality becomes
+$p\le f(t):=t(1-t)/(r+t)$. Now $f(\bar t)=\bar p$, and $f''(t)=-2r(r+1)/(r+t)^3<0$. Over an orthonormal basis the averages of $p$ and $t$ are $\bar p$ and $\bar t$, so
 \[
- P\le\frac1M\sum_if(t_i)\le f(T)=P .
+ \bar p\le\frac1M\sum_if(t_i)\le f(\bar t)=\bar p .
 \]
-Strict concavity gives $t_i=T$ for all $i$, and then $p_i\le P$ with average $P$ gives $p_i=P$. Every unit vector belongs to some orthonormal basis, so both matrices are scalar. Then
+Strict concavity gives $t_i=\bar t$ for all $i$, and then $p_i\le\bar p$ with average $\bar p$ gives $p_i=\bar p$. Every unit vector belongs to some orthonormal basis, so both matrices are scalar. Then
 \eqref{eq:orbital} is an equality with $p>0$ and $t<1$, which is the last claim.
 \end{proof}
 
-Let $(\varphi,\chi)$ be optimal for $(4,2n)$ with $3\le n<m$. By Theorems~\ref{thm:three} and \ref{thm:four}, equality holds in \eqref{eq:step}. Put $j=n-2$, $c=m-n$, $P=2/m$ and $T=j/m$. Fix a unit
+Let $(\varphi,\chi)$ be optimal for $(4,2n)$ with $3\le n<m$. By Theorems~\ref{thm:three} and \ref{thm:four}, equality holds in \eqref{eq:step}. Put $j=n-2$, $c=m-n$, $\bar p=2/m$ and $\bar t=j/m$. Fix a unit
 vector $e$. By Proposition~\ref{prop:uniform} and \eqref{eq:opt3}, up to phases,
 \[
- a(e)\varphi=\sqrt P\,x\wedge G_1^{(D)},\qquad e\wedge\chi=\sqrt{1-T}\,y\wedge G_j^{(D)},
+ a(e)\varphi=\sqrt{\bar p}\,x\wedge G_1^{(D)},\qquad e\wedge\chi=\sqrt{1-\bar t}\,y\wedge G_j^{(D)},
 \]
 with the same pairs in both formulas. The only filled orbital of $y\wedge G_j^{(D)}$ is $y$, because the pair orbitals have occupation $j/D<1$. Since $e$ is filled in $e\wedge\chi$,
-we may take $y=e$, and the pairs span $E=\{e,x\}^\perp$. Consequently $\chi=\sqrt{1-T}\,G_j^{(D)}+e\wedge(\dots)$. The occupation of $x$ in $\varphi$ is $P$, and it is already
+we may take $y=e$, and the pairs span $E=\{e,x\}^\perp$. Consequently $\chi=\sqrt{1-\bar t}\,G_j^{(D)}+e\wedge(\dots)$. The occupation of $x$ in $\varphi$ is $\bar p$, and it is already
 present in $e\wedge a(e)\varphi$. So
 \[
- \varphi=\sqrt P\,e\wedge x\wedge G_1^{(D)}+\sqrt{1-P}\,\vartheta\qquad\text{with a unit vector }\vartheta\in\ex4E .
+ \varphi=\sqrt{\bar p}\,e\wedge x\wedge G_1^{(D)}+\sqrt{1-\bar p}\,\vartheta\qquad\text{with a unit vector }\vartheta\in\ex4E .
 \]
-The part of $\varphi\wedge\chi$ without $e$ is $\sqrt{(1-P)(1-T)}\,\vartheta\wedge G_j^{(D)}$. By \eqref{eq:add} its squared norm is $(1-n/m)\Lambda_4$. By
+The part of $\varphi\wedge\chi$ without $e$ is $\sqrt{(1-\bar p)(1-\bar t)}\,\vartheta\wedge G_j^{(D)}$. By \eqref{eq:add} its squared norm is $(1-n/m)\Lambda_4$. By
 \eqref{eq:ratio},
 \[
  \nn{\vartheta\wedge G_j^{(D)}}^2=\frac{\frac cm\,\Phi(2,j,c)}{\frac{m-2}m\cdot\frac{c+2}m}=\Phi(2,j,c-1).
 \]
-By Lemma~\ref{lem:pairs} with $d=D$ this is the largest possible value, so $\vartheta$ is a multiple of $G_2^{(D)}$. The weights $P=2/m$ and $1-P$ are those of the terms of $G_2^{(m)}$ with and without the pair
+By Lemma~\ref{lem:pairs} with $d=D$ this is the largest possible value, so $\vartheta$ is a multiple of $G_2^{(D)}$. The weights $\bar p=2/m$ and $1-\bar p$ are those of the terms of $G_2^{(m)}$ with and without the pair
 $e\wedge x$. After a change of the phase of $x$ we conclude that $\varphi$ is a multiple of $G_2^{(m)}$. By Lemma~\ref{lem:pairs} with $d=m$ and $r=2$, $\chi$ is then a multiple of
 $G_{n-2}^{(m)}$, and $\Psi$ is proportional to $g^{\wedge n}$. As $\varphi$ determines $\Psi$ up to a phase, maximisers are pure as before. This proves
 Theorem~\ref{thm:equality}. \qed
@@ -775,9 +799,10 @@ and no added axioms. The file \lean{Audit.lean} checks during the build that eac
 
 The definitions are in \lean{Defs.lean}, which imports only Mathlib. The Fock space \lean{Fk $\iota$} is the Hilbert space of functions on finite subsets of a finite ordered set $\iota$ of orbitals, and
 \lean{ann i} is the annihilator with the usual sign. \lean{IsState N $\rho$} says that $\rho$ is positive, has trace one and is supported on $N$ particles. The matrix \lean{rdm K $\rho$} has the entries
-$\Tr(\rho\,a_J^*a_I)$, and \lean{eigs $\iota$ K N} is the set of all eigenvalues of all matrices \lean{rdm K $\rho$} with \lean{IsState N $\rho$}. The project also proves that the operators \lean{ann i}
+$\Tr(\rho\,a_J^*a_I)$, where $a_I$ is the product of the $a_i$, $i\in I$, in increasing order, and \lean{eigs $\iota$ K N} is the set of all eigenvalues of all matrices \lean{rdm K $\rho$} with \lean{IsState N $\rho$}. The project also proves that the operators \lean{ann i}
 satisfy the anticommutation relations and that \lean{rdm K $\rho$} is positive semidefinite with trace $\binom NK$. The main theorems have the form ``the stated value is the greatest element of \lean{eigs}'', so they include the
-lower bound.
+lower bound. Inequality \eqref{eq:step} is stated for upper bounds: if no element of \lean{eigs $\iota$ K N} exceeds $C$, then no element of \lean{eigs $\iota$ (K+1) N} exceeds
+$C$ times the factor in \eqref{eq:step} for $K+1$.
 
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}@{}}
@@ -786,21 +811,24 @@ Statement here & Lean theorem (file) \\
 \midrule
 Theorem~\ref{thm:three} & \lean{three\_explicit} (Audit), \lean{yang\_three} (Main)\\
 Theorem~\ref{thm:four} & \lean{four\_explicit} (Audit), \lean{yang\_four} (Main)\\
-Theorem~\ref{thm:step} & \lean{lift\_gen} (KLift), \lean{yang\_even\_of\_odd} (Main)\\
+Theorem~\ref{thm:step} & \lean{eigs\_step}, \lean{yang\_even\_of\_odd} (Main), \lean{lift\_gen} (KLift)\\
 Theorem~\ref{thm:two} & \lean{two\_explicit} (Audit), \lean{two\_all} (TwoAll)\\
-Corollary~\ref{cor:families} & \lean{yang\_even\_cases}, \lean{yang\_odd\_cases}, \lean{yang\_two\_holes} (Main)\\
-Proposition~\ref{prop:lower}, $N,M$ even & \lean{yang\_attained} (Main)\\
-Symmetry in Lemma~\ref{lem:sym} & \lean{BdN.swap}, \lean{BdN.holes} (Dual)\\
+Corollary~\ref{cor:families} & \lean{legs\_explicit}, \lean{three\_all\_explicit} (Audit), \lean{yang\_legs}, \lean{three\_all} (Legs)\\
+Corollary~\ref{cor:families}, $N,M$ even & \lean{yang\_even\_cases}, \lean{yang\_odd\_cases}, \lean{yang\_two\_holes} (Main)\\
+Proposition~\ref{prop:lower} & \lean{attained\_all} (Legs), \lean{yang\_attained} (Main)\\
+Lemma~\ref{lem:sym}, symmetry & \lean{BdN.swap}, \lean{BdN.holes} (Dual)\\
+Lemma~\ref{lem:sym}, monotonicity & \lean{bdN\_of\_top} (Legs)\\
 Identities \eqref{eq:H1}, \eqref{eq:H2} & \lean{norm\_identity}, \lean{norm\_identity\_star} (Vec)\\
-Trial vectors \eqref{eq:trial}, Lemma~\ref{lem:occ} & \lean{Crit.trial} (Crit), \lean{tensor\_tri}, \lean{tensor\_ker} (Tensor)\\
+Trial vectors \eqref{eq:trial} & \lean{Crit.trial} (Step)\\
+Lemma~\ref{lem:occ} & \lean{tensor\_tri}, \lean{tensor\_ker} (Tensor)\\
 Case $N=6$ & \lean{bd\_six} (SixB)\\
-Proposition~\ref{prop:scalar} & \lean{scalar\_main} (Scalar)\\
+Proposition~\ref{prop:scalar}, in the form used & \lean{scalar\_main} (Scalar)\\
 Induction for $K=3$ & \lean{step\_general} (Step), \lean{bd\_main} (Induct)\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\noindent In three places the formal proof takes a different route. The upper bound in Theorem~\ref{thm:two} is proved by Yang's original induction, which removes one pair of orbitals at a time
+\noindent In three places the formal proof takes a different route. The upper bound in Theorem~\ref{thm:two} is proved by an induction in the style of Yang's, which removes one pair of orbitals at a time
 (\lean{pair\_step}). The case $N=M-2$ of Theorem~\ref{thm:three} is proved directly in \lean{Holes.lean}. The symmetry of the three legs is proved with the vacuum and the filled state instead of the volume form. The scripts in \texttt{checks/}
 verify the polynomial identities of Section~\ref{sec:scalar} and Appendix~\ref{app:param} symbolically and search numerically for larger eigenvalues in small dimensions.
 
@@ -809,6 +837,10 @@ verify the polynomial identities of Section~\ref{sec:scalar} and Appendix~\ref{a
 By Theorem~\ref{thm:step} it is enough to prove the conjecture for odd $K$. In terms of the legs $K,L,J$, the smallest open case for odd $K$ is $(5,5,4)$, that is $K=5$, $N=10$, $M=14$, with the
 conjectured value $\Phi(2,2,2)=12/5$. In a numerical search from random starting points with \texttt{checks/numerics.py}, every run reached this value and none exceeded it. For even $K$ the smallest case that is not covered is
 $(6,6,6)$, that is $K=6$, $N=12$, $M=18$.
+
+The lower bound $\Phi(\fl{K/2},\fl{L/2},\fl{J/2})$ holds for all parities, and we do not know a case in which it is not the maximum. For $K=3$ the only class left is $N$ even and $M$ odd, where all
+three legs are odd. The first two cases are $(3,3,3)$ and $(3,3,5)$, and the same search did not find a larger value there. The induction in Section~\ref{sec:induction} does not carry over to this class as it stands. The conjectured maximiser then has an empty orbital, and the analogue of the inequality
+$\cJ(Y)\ge0$ in Proposition~\ref{prop:scalar} fails for occupation numbers close to those of this state.
 
 The induction in Section~\ref{sec:induction} uses only one-particle information about the optimal three-form. For $K=5$ the analogue of \eqref{eq:H1} contains contractions of the
 five-form of every order, and we do not know a set of trial vectors that closes the induction.
@@ -839,7 +871,7 @@ For an array $C$ let $[C]=\sum_{i,j\ge0}C_{ij}x^iy^j$. Expansion gives
  0&504&243&0\\ 360&1218&618&54\\ 267&710&374&44\\ 40&108&60&8\end{array}\right]\ge0,
 \]
 and $4\nu-3\omega>0$. Next, $5b^2\le b^2D$, and
-$9(E-5b^2)=24+29y+27y^2+7y^3+x(60+35y+7y^2)\ge0$. So $5b^2\le\alpha$.
+$9(\alpha'-5b^2)=24+29y+27y^2+7y^3+x(60+35y+7y^2)\ge0$. So $5b^2\le\alpha$.
 
 \emph{Third inequality.} We must show $2D\sigma\le(D+1)\alpha$. For the two values of $\alpha$ this follows from
 \[
@@ -847,14 +879,14 @@ $9(E-5b^2)=24+29y+27y^2+7y^3+x(60+35y+7y^2)\ge0$. So $5b^2\le\alpha$.
 \]
 and
 \[
- 9(a+1)\big((D+1)E-2D\sigma\big)=\left[\begin{array}{rrrrr}
+ 9(a+1)\big((D+1)\alpha'-2D\sigma\big)=\left[\begin{array}{rrrrr}
  432&1026&843&234&21\\ 648&681&440&102&7\\ 420&314&116&14&0\\ 60&35&7&0&0\end{array}\right]\ge0 .\qedhere
 \]
 
 \begin{thebibliography}{99}\small
 \bibitem{Bell62} J.~S. Bell, On a conjecture of C.~N. Yang, \emph{Phys. Lett.} \textbf{2} (1962), 116.
 \bibitem{CLR16} E.~A. Carlen, E.~H. Lieb and R. Reuvers, Entropy and entanglement bounds for reduced density matrices of fermionic states, \emph{Commun. Math. Phys.} \textbf{344} (2016), 655--671, arXiv:1403.3816.
-\bibitem{Christiansen24} M.~R. Christiansen, Hilbert--Schmidt estimates for fermionic 2-body operators, \emph{Commun. Math. Phys.} (2024).
+\bibitem{Christiansen24} M.~R. Christiansen, Hilbert--Schmidt estimates for fermionic 2-body operators, \emph{Commun. Math. Phys.} \textbf{405} (2024), no.~1, 18.
 \bibitem{Christiansen25} M.~R. Christiansen, A correlational bound for eigenvalues of fermionic 2-body operators, arXiv:2505.21167.
 \bibitem{Coleman63} A.~J. Coleman, Structure of fermion density matrices, \emph{Rev. Mod. Phys.} \textbf{35} (1963), 668--686.
 \bibitem{Luo14} Z. Luo, On maximum norm of exterior product and a conjecture of C.~N. Yang, arXiv:1409.3931.

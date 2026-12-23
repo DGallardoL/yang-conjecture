@@ -1,4 +1,4 @@
-import YangRDM.Main
+import YangRDM.Legs
 
 /-!
 # Audit
@@ -80,6 +80,33 @@ theorem two_explicit {N M : ℕ} (hN : 2 ≤ N) (hNM : N ≤ M) :
   rw [Fintype.card_fin] at h
   exact h
 
+/-- `K = 3`, `N` odd or `M` even: the greatest eigenvalue of a three-particle reduced density matrix of `N` fermions
+in `M` orbitals is `⌊(N-1)/2⌋ (⌊(M-N)/2⌋ + 1) / (⌊(N-1)/2⌋ + ⌊(M-N)/2⌋)`. -/
+theorem three_all_explicit {N M : ℕ} (hN : 3 ≤ N) (hNM : N ≤ M) (h : Odd N ∨ Even M) :
+    IsGreatest {l : ℝ | ∃ ρ : Fk (Fin M) →ₗ[ℂ] Fk (Fin M), IsState N ρ ∧
+        ∃ x : Sl (Fin M) 3 → ℂ, x ≠ 0 ∧ (rdm 3 ρ).mulVec x = (l : ℂ) • x}
+      ((((N - 1) / 2 : ℕ) : ℝ) * (((M - N) / 2 : ℕ) + 1) / (((N - 1) / 2 : ℕ) + ((M - N) / 2 : ℕ))) := by
+  have h1 := three_all (ι := Fin M) hN (by simpa using hNM) (by simpa using h)
+  rw [Fintype.card_fin] at h1
+  exact h1
+
+/-- The three legs `K`, `L = N - K`, `J = M - N`, of any parity. If one of them is at most `2`, or one is `3` and the
+two others are not both odd, or one is `4` and the two others are even, then the greatest eigenvalue of a `K`-particle
+reduced density matrix of `N = K + L` fermions in `M = K + L + J` orbitals is
+`(k+l)! (k+j)! (l+j)! / (k! l! j! (k+l+j)!)` with `k = ⌊K/2⌋`, `l = ⌊L/2⌋`, `j = ⌊J/2⌋`. -/
+theorem legs_explicit {K L J : ℕ}
+    (h : (K ≤ 2 ∨ L ≤ 2 ∨ J ≤ 2) ∨
+      ((K = 3 ∧ ¬(Odd L ∧ Odd J)) ∨ (L = 3 ∧ ¬(Odd K ∧ Odd J)) ∨ (J = 3 ∧ ¬(Odd K ∧ Odd L))) ∨
+      ((K = 4 ∧ Even L ∧ Even J) ∨ (L = 4 ∧ Even K ∧ Even J) ∨ (J = 4 ∧ Even K ∧ Even L))) :
+    IsGreatest {l : ℝ | ∃ ρ : Fk (Fin (K + L + J)) →ₗ[ℂ] Fk (Fin (K + L + J)), IsState (K + L) ρ ∧
+        ∃ x : Sl (Fin (K + L + J)) K → ℂ, x ≠ 0 ∧ (rdm K ρ).mulVec x = (l : ℂ) • x}
+      (((K / 2 + L / 2).factorial : ℝ) * ((K / 2 + J / 2).factorial : ℝ) * ((L / 2 + J / 2).factorial : ℝ) /
+        (((K / 2).factorial : ℝ) * ((L / 2).factorial : ℝ) * ((J / 2).factorial : ℝ)
+          * ((K / 2 + L / 2 + J / 2).factorial : ℝ))) := by
+  refine yang_legs (ι := Fin (K + L + J)) (by simp) ?_
+  simp only [Known, ← Nat.not_odd_iff_even] at *
+  tauto
+
 /-! ### Axioms -/
 
 /-- info: 'YangRDM.ann_anticommute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -145,5 +172,85 @@ theorem two_explicit {N M : ℕ} (hN : 2 ≤ N) (hNM : N ≤ M) :
 /-- info: 'YangRDM.yang_two_holes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms yang_two_holes
+
+/-- info: 'YangRDM.yang_legs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms yang_legs
+
+/-- info: 'YangRDM.legs_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms legs_explicit
+
+/-- info: 'YangRDM.three_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms three_all
+
+/-- info: 'YangRDM.three_all_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms three_all_explicit
+
+/-- info: 'YangRDM.attained_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms attained_all
+
+/-- info: 'YangRDM.eigs_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms eigs_step
+
+/-- info: 'YangRDM.bdN_of_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms bdN_of_top
+
+/-- info: 'YangRDM.lift_gen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms lift_gen
+
+/-- info: 'YangRDM.BdN.swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms BdN.swap
+
+/-- info: 'YangRDM.BdN.holes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms BdN.holes
+
+/-- info: 'YangRDM.norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms norm_identity
+
+/-- info: 'YangRDM.norm_identity_star' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms norm_identity_star
+
+/-- info: 'YangRDM.Crit.trial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crit.trial
+
+/-- info: 'YangRDM.tensor_tri' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms tensor_tri
+
+/-- info: 'YangRDM.tensor_ker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms tensor_ker
+
+/-- info: 'YangRDM.bd_six' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms bd_six
+
+/-- info: 'YangRDM.scalar_main' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms scalar_main
+
+/-- info: 'YangRDM.step_general' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms step_general
+
+/-- info: 'YangRDM.bd_main' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms bd_main
+
+/-- info: 'YangRDM.pair_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms pair_step
 
 end YangRDM
