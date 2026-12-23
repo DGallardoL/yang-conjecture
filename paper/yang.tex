@@ -768,7 +768,8 @@ Theorem~\ref{thm:equality}. \qed
 
 \section{Formal verification}\label{sec:lean}
 
-The accompanying Lean project states and proves Theorems~\ref{thm:three}--\ref{thm:two} and Corollary~\ref{cor:families}. It uses Lean~4.37.0-rc2 and Mathlib at tag v4.37.0-rc2, and it contains no \lean{sorry}
+The accompanying Lean project and the scripts are in the ancillary files of this article and at
+\url{https://github.com/DGallardoL/yang-conjecture}. The project states and proves Theorems~\ref{thm:three}--\ref{thm:two} and Corollary~\ref{cor:families}. It uses Lean~4.37.0-rc2 and Mathlib at tag v4.37.0-rc2, and it contains no \lean{sorry}
 and no added axioms. The file \lean{Audit.lean} checks during the build that each theorem listed below depends only on the standard axioms \lean{propext}, \lean{Classical.choice} and
 \lean{Quot.sound}.
 

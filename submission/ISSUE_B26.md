@@ -2,8 +2,8 @@
 
 Form: <https://github.com/jpbruneton/open_quantum_problems/issues/new?template=contribution.yml>
 
-Before sending: replace `[OWNER/REPO]`, `[COMMIT]` and `[NAME AND VERSION OF THE SECOND ASSISTANT]`. The repository
-must be public, because the form asks to confirm that the source is public.
+Before sending: write the full commit hash in the two links and complete the AI-use statement. The repository must be
+public, because the form asks to confirm that the source is public.
 
 **Title**
 
@@ -40,11 +40,11 @@ Relation to the entry: items 1 and 2 are the full statement for two values of `K
 
 **Fixed link to the source**
 
-https://github.com/[OWNER/REPO]/tree/[COMMIT]
+https://github.com/DGallardoL/yang-conjecture/tree/[COMMIT]
 
 **Lean formalization**
 
-https://github.com/[OWNER/REPO]/tree/[COMMIT]/lean (Lean 4.37.0-rc2, Mathlib v4.37.0-rc2). Theorems: three_explicit, four_explicit, two_explicit, yang_even_of_odd, yang_even_cases, yang_odd_cases, yang_two_holes, yang_attained. Items 1-5 are formalised, from the definition of the reduced density matrix to the values, with the lower bounds. Item 6 is not. No sorry, no added axioms.
+https://github.com/DGallardoL/yang-conjecture/tree/[COMMIT]/lean (Lean 4.37.0-rc2, Mathlib v4.37.0-rc2). Theorems: three_explicit, four_explicit, two_explicit, yang_even_of_odd, yang_even_cases, yang_odd_cases, yang_two_holes, yang_attained. Items 1-5 are formalised, from the definition of the reduced density matrix to the values, with the lower bounds. Item 6 is not. No sorry, no added axioms.
 
 **Verification and reproducibility**
 
