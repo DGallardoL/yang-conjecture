@@ -1,0 +1,21 @@
+name = "YangRDM"
+version = "1.0.0"
+keywords = ["math", "quantum information", "reduced density matrices"]
+description = "Yang's conjecture on fermionic reduced density matrices for K = 3 and K = 4"
+license = "MIT"
+defaultTargets = ["YangRDM"]
+# the files are ordinary (non-`module`) files that import Mathlib; this silences the warning about it
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "YangRDM"

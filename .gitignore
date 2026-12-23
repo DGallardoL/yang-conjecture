@@ -1,0 +1,9 @@
+# Lean build products and downloaded packages
+.lake/
+# LaTeX build products (the PDF is kept)
+*.aux
+*.log
+*.out
+*.synctex.gz
+# Python
+__pycache__/
