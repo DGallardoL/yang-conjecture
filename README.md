@@ -1,5 +1,7 @@
 # Yang's conjecture for three- and four-particle reduced density matrices
 
+Damian Gallardo Loya. Preprint, version 1.0, 22 December 2026: **[PDF](paper/yang.pdf)**.
+
 Article, Lean 4 formalisation and check scripts for partial progress on entry
 [B26](https://openquantumproblems.com/p/B26) of *Open Quantum Problems*.
 
@@ -31,8 +33,24 @@ value. The cases are:
 
 They include `K = 2` for all `N` and `M`, `K = 3` unless `N` is even and `M` is odd, and every `K` when `M = N+2`.
 
-For `K ≥ 5` the general conjecture stays open. The first open cases are `K = 5, N = 10, M = 14` and
-`K = 6, N = 12, M = 18`.
+For `K ≥ 5` the general conjecture stays open.
+
+## Other recent work
+
+Four works from 17 to 20 December 2026 also contain exact values for `K ≥ 3`. We have not verified them, and the proofs
+here do not use them.
+
+- [Nie](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0): every fixed `K`, all parities, when `N-K` and
+  `M-N` are larger than a constant that depends on `K` and is not explicit. Also the maximisers in that range.
+- [Zhang and Cui](https://github.com/DelicateNorman/pc-90157/tree/bc4d9fa602a7c002111dcf5a1102b37c52a7b442): even `K` with
+  `N ≤ 32`, with uniqueness.
+- [Kuprel](https://isitsolved.com/journal/3ac6808bdc6e): all `K` if `M ≤ 14`, `N ≤ 8` or `M = N+2`, in Lean. The same files
+  prove the inequality between `Λ_K` and `Λ_{K-1}` of the table above, for all parities.
+- [Titov](https://github.com/OpenRSI-Foundation/physics-commons/issues/4248): `K = 3` if `(n-1)(m-n+1)/(m-1) ≥ 3+√2`.
+
+The result for `K = 3` here has no restriction on the size. It includes cases that none of the explicit results above
+covers, for example `N = 10` with `M ≥ 16`, and `M = N+4` or `M = N+6` with `M ≥ 16`. The result for `K = 4` also follows
+if one combines Zhang and Cui, Titov, the inequality and the symmetry between `K`, `N-K` and `M-N`.
 
 ## Contents
 
@@ -78,9 +96,9 @@ maximises the eigenvalue numerically from random starting points. It is evidence
 
 ## Status and use of AI
 
-[TO BE COMPLETED AND CONFIRMED BY THE AUTHORS.] The proofs, the Lean formalisation, the scripts and the text were
-produced with AI systems under the direction of the authors: Claude Opus 5.6 (Anthropic) and
-[NAME AND VERSION OF THE SECOND ASSISTANT]. The arguments were cross-checked by AI systems. They have not been
+The proofs, the Lean formalisation, the scripts and the text were
+produced with AI systems under the direction of the author: Claude Opus 5.6 (Anthropic) and
+GPT-6.3 Astra (OpenAI). The arguments were cross-checked by AI systems. They have not been
 refereed by a human expert. The statements marked "Lean" are checked by the Lean kernel. The uniqueness theorem is not.
 
 ## Licence

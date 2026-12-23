@@ -7,7 +7,7 @@
 \usepackage{microtype,enumitem,booktabs,array}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{xcolor}
-\hypersetup{pdftitle={Yang's conjecture for three- and four-particle reduced density matrices},pdfauthor={}}
+\hypersetup{pdftitle={Yang's conjecture for three- and four-particle reduced density matrices},pdfauthor={Damian Gallardo Loya}}
 \setlist{leftmargin=2em,itemsep=2pt,topsep=3pt}
 \allowdisplaybreaks[1]
 \numberwithin{equation}{section}
@@ -34,15 +34,15 @@
 \newcommand{\cJ}{\mathcal J}
 \newcommand{\lean}[1]{\texttt{\small #1}}
 \title{Yang's conjecture for three- and four-particle\\ reduced density matrices}
-\author{[AUTHOR NAMES]}
-\date{22 December 2026}
+\author{Damian Gallardo Loya}
+\date{Preprint, version 1.0, 22 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 For a state of $N=2n$ fermions in $M=2m$ orbitals, Yang conjectured the largest possible
 eigenvalue of the $K$-particle reduced density matrix. The case $K=2$ is his theorem of 1962.
-For $K\ge3$ the conjecture was known to leading order in $N$ and in special cases.
+For $K\ge3$ it is known to leading order in $N$ and, by very recent work, exactly in parts of the range of $N$ and $M$.
 We prove it, with the exact constants and for all $n\le m$, for $K=3$ and $K=4$. The case $K=4$ follows from
 $K=3$ through an inequality between consecutive degrees that holds for all $K,N,M$, and that
 reduces every even case of the conjecture to the preceding odd one. We also determine the
@@ -100,7 +100,7 @@ For $2\le n\le m$,\quad
 $\displaystyle \Lambda_4(2n,2m)=\frac{n(n-1)(m-n+1)(m-n+2)}{2m(m-1)}.$
 \end{theorem}
 
-\begin{theorem}[Consecutive degrees]\label{thm:step}
+\begin{theorem}[Consecutive degrees, see also \cite{Kuprel26}]\label{thm:step}
 For all $2\le K\le N\le M$, of any parity,
 \begin{equation}\label{eq:step}
  \Lambda_K(N,M)\le\frac{N(M-N+K)}{KM}\,\Lambda_{K-1}(N,M).
@@ -162,8 +162,21 @@ bound for even degrees and real coefficients when one factor is a combination of
 dimension is large enough. Reuvers~\cite{Reuvers26} proved the conjecture to leading order in $N$ for every $K$ when $N/M$ stays
 away from $1$, states that the exact conjecture remains open for $K\ge3$, and reports an unpublished
 proof by Visconti for even $K$ and states of hard-core bosons. Bounds on the Hilbert--Schmidt norm and refinements for
-$K=2$ are in \cite{Christiansen24,Christiansen25,Visconti26}. To our knowledge, no exact value for finite $N$
-and $M$ was known for $K\ge3$ apart from the cases that reduce to $K\le2$ by symmetry.
+$K=2$ are in \cite{Christiansen24,Christiansen25,Visconti26}.
+
+\subsection{Recent work on the exact values}\label{sec:recent}
+Four works that became public between 17 and 20 December 2026, after \cite{Reuvers26}, contain exact values for $K\ge3$ and finite $N$ and $M$.
+Before them we know of no such value, apart from the cases that reduce to $K\le2$ by symmetry. In the notation used here their statements are as follows.
+\begin{itemize}
+\item Nie~\cite{Nie26}: for every fixed $K$ and all parities, $\Lambda_K(N,M)=\Phi\big(\fl{K/2},\fl{(N-K)/2},\fl{(M-N)/2}\big)$ if $N-K$ and $M-N$ are both larger than
+a constant that depends on $K$ and is not explicit. The maximisers in that range are determined as well.
+\item Zhang and Cui~\cite{ZhangCui26}: Conjecture~\ref{conj} for even $K$ and $N\le32$, with uniqueness of the maximiser, by computer-assisted exact certificates.
+\item Kuprel~\cite{Kuprel26}: Conjecture~\ref{conj} for all $K$ if $M\le14$, if $N\le8$ or if $M=N+2$, verified in Lean. The same files prove \eqref{eq:step} for all parities.
+\item Titov~\cite{Titov26}: Conjecture~\ref{conj} for $K=3$ if $(n-1)(m-n+1)/(m-1)\ge3+\sqrt2$ or $m=n+1$.
+\end{itemize}
+We have not verified these works, and nothing below depends on them. They leave part of the case $K=3$ open. For example, no explicit result among them covers $N=10$ with $M\ge16$,
+or $M=N+4$ and $M=N+6$ with $M\ge16$, since the value in Theorem~\ref{thm:three} is then less than $4$. For $K=4$ the full range also follows if one combines \cite{ZhangCui26}, \cite{Titov26},
+\eqref{eq:step} and the symmetry $K\leftrightarrow N-K\leftrightarrow M-N$ of Lemma~\ref{lem:sym}. Theorems~\ref{thm:three} and \ref{thm:four} hold for all $n\le m$, and their proof does not use a computer search.
 
 \subsection{How the proof works}
 The number $\Lambda_K(N,M)$ is the largest value of $\nn{\varphi\wedge\chi}^2$ over unit forms of degrees
@@ -834,20 +847,21 @@ verify the polynomial identities of Section~\ref{sec:scalar} and Appendix~\ref{a
 
 \section{What remains open}\label{sec:open}
 
-By Theorem~\ref{thm:step} it is enough to prove the conjecture for odd $K$. In terms of the legs $K,L,J$, the smallest open case for odd $K$ is $(5,5,4)$, that is $K=5$, $N=10$, $M=14$, with the
-conjectured value $\Phi(2,2,2)=12/5$. In a numerical search from random starting points with \texttt{checks/numerics.py}, every run reached this value and none exceeded it. For even $K$ the smallest case that is not covered is
-$(6,6,6)$, that is $K=6$, $N=12$, $M=18$.
+By Theorem~\ref{thm:step} it is enough to prove the conjecture for odd $K$. If $N$ and $M$ are even, then in terms of the legs $K,L,J$ the cases with odd $K$ that are not covered by Corollary~\ref{cor:families}
+have $K,L\ge5$ and $J\ge4$. The first one is $(5,5,4)$, that is $K=5$, $N=10$, $M=14$, with the value $\Phi(2,2,2)=12/5$. It is settled in \cite{Kuprel26} with a certificate found by computer and checked in Lean. In our numerical search from random
+starting points with \texttt{checks/numerics.py}, every run reached this value and none exceeded it. The next ones are $(5,5,6)$, $(5,7,4)$ and $(7,5,4)$, with $M=16$. For fixed $K$ only the cases in which $N-K$ or $M-N$ is
+below the constant of \cite{Nie26} remain, but this constant is not explicit.
 
 The lower bound $\Phi(\fl{K/2},\fl{L/2},\fl{J/2})$ holds for all parities, and we do not know a case in which it is not the maximum. For $K=3$ the only class left is $N$ even and $M$ odd, where all
-three legs are odd. The first two cases are $(3,3,3)$ and $(3,3,5)$, and the same search did not find a larger value there. The induction in Section~\ref{sec:induction} does not carry over to this class as it stands. The conjectured maximiser then has an empty orbital, and the analogue of the inequality
+three legs are odd. By \cite{Nie26} the value is correct there if $N$ and $M-N$ are large enough. The first two cases are $(3,3,3)$ and $(3,3,5)$, and the same search did not find a larger value there. The induction in Section~\ref{sec:induction} does not carry over to this class as it stands. The conjectured maximiser then has an empty orbital, and the analogue of the inequality
 $\cJ(Y)\ge0$ in Proposition~\ref{prop:scalar} fails for occupation numbers close to those of this state.
 
 The induction in Section~\ref{sec:induction} uses only one-particle information about the optimal three-form. For $K=5$ the analogue of \eqref{eq:H1} contains contractions of the
 five-form of every order, and we do not know a set of trial vectors that closes the induction.
 
 \section*{Use of AI tools}
-[TO BE COMPLETED AND CONFIRMED BY THE AUTHORS.] The proofs, the Lean formalisation, the scripts and the text were produced with AI systems under the direction of the authors: Claude Opus~5.6 (Anthropic) and
-[NAME AND VERSION OF THE SECOND ASSISTANT]. The arguments were cross-checked by AI systems. They have not been refereed by a human expert. The statements listed in Section~\ref{sec:lean} are checked by the Lean kernel. Theorem~\ref{thm:equality} is not.
+The proofs, the Lean formalisation, the scripts and the text were produced with AI systems under the direction of the author: Claude Opus~5.6 (Anthropic) and
+GPT-6.3 Astra (OpenAI). The arguments were cross-checked by AI systems. They have not been refereed by a human expert. The statements listed in Section~\ref{sec:lean} are checked by the Lean kernel. Theorem~\ref{thm:equality} is not.
 
 \appendix
 \section{Proof of Lemma~\ref{lem:param}}\label{app:param}
@@ -883,18 +897,26 @@ and
  432&1026&843&234&21\\ 648&681&440&102&7\\ 420&314&116&14&0\\ 60&35&7&0&0\end{array}\right]\ge0 .\qedhere
 \]
 
-\begin{thebibliography}{99}\small
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt plus 1pt}
 \bibitem{Bell62} J.~S. Bell, On a conjecture of C.~N. Yang, \emph{Phys. Lett.} \textbf{2} (1962), 116.
 \bibitem{CLR16} E.~A. Carlen, E.~H. Lieb and R. Reuvers, Entropy and entanglement bounds for reduced density matrices of fermionic states, \emph{Commun. Math. Phys.} \textbf{344} (2016), 655--671, arXiv:1403.3816.
 \bibitem{Christiansen24} M.~R. Christiansen, Hilbert--Schmidt estimates for fermionic 2-body operators, \emph{Commun. Math. Phys.} \textbf{405} (2024), no.~1, 18.
 \bibitem{Christiansen25} M.~R. Christiansen, A correlational bound for eigenvalues of fermionic 2-body operators, arXiv:2505.21167.
 \bibitem{Coleman63} A.~J. Coleman, Structure of fermion density matrices, \emph{Rev. Mod. Phys.} \textbf{35} (1963), 668--686.
+\bibitem{Kuprel26} B. Kuprel, Sharp bounds for fermionic reduced density matrices through fourteen orbitals, \emph{IsItSolved} \href{https://isitsolved.com/journal/3ac6808bdc6e}{iis:2612.01685}, 19 December 2026. Lean files:
+\href{https://github.com/Kuprel/isitsolved/tree/874b6eb0a6106630f00b2eb59c42e79b3bf45bd9/submissions/yang-fermionic-bounds}{github.com/Kuprel/isitsolved}, commit \texttt{874b6eb}, theorem \texttt{transfer} in \texttt{Parity.lean} for \eqref{eq:step}.
 \bibitem{Luo14} Z. Luo, On maximum norm of exterior product and a conjecture of C.~N. Yang, arXiv:1409.3931.
+\bibitem{Nie26} Z. Nie, Yang's eigenvalue conjecture for fixed order and sufficiently many particles and holes, version 1.0, 17 December 2026,
+\href{https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0}{github.com/GhoulRabbit/yang-pairing-fixed-order}.
 \bibitem{OQP} Open Quantum Problems, entry B26, \url{https://openquantumproblems.com/p/B26}.
 \bibitem{Reuvers26} R. Reuvers, A quantitative de Finetti theorem for fermion pairs, arXiv:2612.22877v1.
+\bibitem{Titov26} D. Titov, Exact finite pairing at the three-particle cut above a constant threshold, \emph{Physics Commons} PC-90472, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4248}{submission 4248}, 20 December 2026.
+Proof: \href{https://github.com/DTitovAI/physics-commons-research/tree/54b5110ef2f0a71fe8fa551bd5b9e72b3afbc16d/pc-90472-three-particle}{github.com/DTitovAI/physics-commons-research}, commit \texttt{54b5110}.
 \bibitem{Visconti26} F.~L.~A. Visconti, Hilbert--Schmidt norm estimates for fermionic reduced density matrices, \emph{Ann. Henri Poincar\'e} (2026), doi:10.1007/s00023-026-01686-z.
 \bibitem{Yang62} C.~N. Yang, Concept of off-diagonal long-range order and the quantum phases of liquid He and of superconductors, \emph{Rev. Mod. Phys.} \textbf{34} (1962), 694--704.
 \bibitem{Yang63} C.~N. Yang, Some properties of the reduced density matrix, \emph{J. Math. Phys.} \textbf{4} (1963), 418--419.
 \bibitem{Youla61} D.~C. Youla, A normal form for a matrix under the unitary congruence group, \emph{Canad. J. Math.} \textbf{13} (1961), 694--704.
+\bibitem{ZhangCui26} X. Zhang and Z. Cui, Yang pairing: all even cuts through 32 fermions and results at higher orders, \emph{Physics Commons} PC-90157, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2431}{submission 2431}, 17--19 December 2026.
+Proofs: \href{https://github.com/DelicateNorman/pc-90157/tree/bc4d9fa602a7c002111dcf5a1102b37c52a7b442}{github.com/DelicateNorman/pc-90157}, commit \texttt{bc4d9fa}.
 \end{thebibliography}
 \end{document}

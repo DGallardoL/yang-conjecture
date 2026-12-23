@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: article
+title: "Yang's conjecture for three- and four-particle reduced density matrices"
+authors:
+  - family-names: "Gallardo Loya"
+    given-names: "Damian"
+version: "1.0"
+date-released: "2026-12-22"
+url: "https://github.com/DGallardoL/yang-conjecture"
+license: CC-BY-4.0
